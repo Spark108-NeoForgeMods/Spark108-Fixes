@@ -37,11 +37,25 @@ public final class FixesPlugin implements IMixinConfigPlugin {
         if (separator <= 0) return false;
         return switch (suffix.substring(0, separator)) {
             case "forestry" -> "3.0.0-alpha10".equals(mods.get("forestry"));
+            case "skyblock" -> skyblockEnabled(mods) && switch (suffix.substring(separator + 1)) {
+                case "SkyblockNoiseBasedChunkGeneratorMixin" -> true;
+                case "DimensionManagerAccessor", "SkyblockSavedDataMixin" -> supportsInfiniverse(mods);
+                default -> false;
+            };
             case "tconstruct", "client" -> "3.11.2".equals(mods.get("tconstruct"));
             case "ic2" -> bridge && "21.1.0".equals(mods.get("ic2"))
                     && mods.entrySet().stream().anyMatch(e -> RecipeIds.supports(e.getKey(), e.getValue()));
             default -> false;
         };
+    }
+
+    static boolean skyblockEnabled(Map<String, String> mods) {
+        return "21.1.36".equals(mods.get("skyblockbuilder")) && mods.containsKey("libx")
+                && !mods.containsKey("spark108_skyblockfixes");
+    }
+
+    static boolean supportsInfiniverse(Map<String, String> mods) {
+        return "2.0.1.0".equals(mods.get("infiniverse"));
     }
 
     @Override public String getRefMapperConfig() { return null; }

@@ -4,11 +4,21 @@ plugins {
 }
 
 group = 'ru.spark108'
-version = '1.0.0'
+version = '1.1.0'
 base.archivesName = 'Spark108-Fixes-neoforge-1.21.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        url = 'https://maven.commoble.net/releases/'
+        content { includeGroup 'net.commoble.infiniverse' }
+    }
+}
 
 neoForge {
     version = '21.1.248'
@@ -18,6 +28,14 @@ neoForge {
 }
 
 dependencies {
+    def mods = file('../servers/1.21.1/mods')
+    ['SkyblockBuilder-21.1.36.jar': 'maven.modrinth:por2AZc5:gUAKfMuD',
+     'LibX-1.21.1-6.0.15.jar': 'maven.modrinth:qEH6GYul:ADxNEmse',
+     'infiniverse-1.21-2.0.1.0.jar': 'net.commoble.infiniverse:infiniverse-1.21:2.0.1.0'].each { name, coordinates ->
+        def localJar = new File(mods, name)
+        if (localJar.isFile()) compileOnly files(localJar)
+        else compileOnly(coordinates) { transitive = false }
+    }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -49,7 +67,7 @@ def ic2Bridge = tasks.register('ic2Bridge', Jar) {
 
 jar {
     manifest.attributes('Automatic-Module-Name': 'ru.spark108.fixes.bootstrap')
-    exclude 'ru/spark108/fixes/*.class', 'ru/spark108/fixes/mixin/**',
+    exclude 'ru/spark108/fixes/*.class', 'ru/spark108/fixes/mixin/**', 'ru/spark108/fixes/skyblock/**',
             'spark108fixes.mixins.json', 'META-INF/neoforge.mods.toml'
     includeEmptyDirs = false
     into('META-INF/spark108') {
