@@ -1,0 +1,16 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="ic2r"
+version="21.1.0"
+displayName="Spark108-Fixes: IC2R"
+description="Совместимость дополнений IC2R с промышленным модом ic2 версии 21.1.0."
+
+[[dependencies.ic2r]]
+modId="ic2"
+type="required"
+versionRange="[21.1.0]"
+ordering="AFTER"
+side="BOTH"

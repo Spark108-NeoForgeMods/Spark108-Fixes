@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="spark108fixes"
+version="${version}"
+displayName="Spark108-Fixes"
+authors="Spark108"
+description="Исправления совместимости сторонних модов и отрисовки плавильни."
+
+[[mixins]]
+config="spark108fixes.mixins.json"
+
+[[dependencies.spark108fixes]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.248,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.spark108fixes]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

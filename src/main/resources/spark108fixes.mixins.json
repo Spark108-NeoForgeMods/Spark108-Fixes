@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "ru.spark108.fixes.mixin",
+  "plugin": "ru.spark108.fixes.FixesPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "tconstruct.AttributeSlotsMixin",
+    "tconstruct.ModifierMaxLevelMixin",
+    "tconstruct.SlotInChargeMixin",
+    "forestry.BaseBlockMixin",
+    "forestry.EngineBlockMixin",
+    "ic2.RecipeManagerMixin"
+  ],
+  "client": [
+    "client.TinkersGuiUtilMixin",
+    "client.TinkersHeatingStructureAccessor",
+    "client.TinkersHeatingStructureRendererMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
