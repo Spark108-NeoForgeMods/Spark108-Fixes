@@ -41,35 +41,6 @@ class FixesPluginTest {
     }
 
     @Test
-    void skyblockMixinsRequireTheirTargetsAndSkipTheOldMod() {
-        var mods = new java.util.HashMap<String, String>();
-        String generation = "skyblock.SkyblockNoiseBasedChunkGeneratorMixin";
-        String deletion = "skyblock.SkyblockSavedDataMixin";
-        String accessor = "skyblock.DimensionManagerAccessor";
-        mods.put("infiniverse", "2.0.1.0");
-        assertFalse(active(accessor, mods, false));
-        mods.put("skyblockbuilder", "21.1.36");
-        assertFalse(active(generation, mods, false));
-        mods.put("libx", "1.21.1-6.0.15");
-        assertTrue(active(generation, mods, false));
-        assertTrue(active(deletion, mods, false));
-        assertTrue(active(accessor, mods, false));
-        mods.remove("infiniverse");
-        assertTrue(active(generation, mods, false));
-        assertFalse(active(deletion, mods, false));
-        assertFalse(active(accessor, mods, false));
-        mods.put("infiniverse", "3.0.0");
-        assertFalse(active(accessor, mods, false));
-        mods.put("infiniverse", "2.0.1.0");
-        mods.put("spark108_skyblockfixes", "1.0.0");
-        assertFalse(active(deletion, mods, false));
-        assertFalse(active(generation, mods, false));
-        mods.remove("spark108_skyblockfixes");
-        mods.put("skyblockbuilder", "22.0.0");
-        assertFalse(active(generation, mods, false));
-    }
-
-    @Test
     void onlyRenameRecipeIds() {
         var json = JsonParser.parseString("""
                 {"type":"ic2r:shaped", "key":{"A":[{"item":"ic2r:alloy"},{"item":"minecraft:iron_ingot"}]},

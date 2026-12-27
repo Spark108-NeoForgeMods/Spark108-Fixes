@@ -10,10 +10,7 @@
     "tconstruct.SlotInChargeMixin",
     "forestry.BaseBlockMixin",
     "forestry.EngineBlockMixin",
-    "ic2.RecipeManagerMixin",
-    "skyblock.SkyblockNoiseBasedChunkGeneratorMixin",
-    "skyblock.SkyblockSavedDataMixin",
-    "skyblock.DimensionManagerAccessor"
+    "ic2.RecipeManagerMixin"
   ],
   "client": [
     "client.TinkersGuiUtilMixin",
