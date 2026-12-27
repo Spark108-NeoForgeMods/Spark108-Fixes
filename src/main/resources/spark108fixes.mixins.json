@@ -5,6 +5,7 @@
   "plugin": "ru.spark108.fixes.FixesPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "worldedit.NeoForgePlayerMixin",
     "tconstruct.AttributeSlotsMixin",
     "tconstruct.ModifierMaxLevelMixin",
     "tconstruct.SlotInChargeMixin",

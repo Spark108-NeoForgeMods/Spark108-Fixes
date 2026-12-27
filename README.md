@@ -4,6 +4,7 @@ Spark108-Fixes исправляет ошибки сторонних модов �
 
 | Мод | Версия | Исправление |
 | --- | --- | --- |
+| [WorldEdit](https://github.com/EngineHub/WorldEdit) | 7.3.8 | Сервер отправляет события выделения только клиентам, которые поддерживают канал `worldedit:cui`. Команды вроде `//sel` работают без WorldEdit CUI, а Spark108-Core по-прежнему показывает выделение по своему каналу. |
 | [Tinkers’ Construct](https://github.com/SlimeKnights/TinkersConstruct) · [неофициальный порт для NeoForge](https://www.curseforge.com/minecraft/mc-mods/tinkers-construct-unofficial-port-neoforge/files/10180896) | 3.11.2 | Устраняет разрыв соединения при синхронизации модификаторов экипировки. Исправляет текстуры расплава и топлива в интерфейсе плавильни. Расплав остаётся видимым, когда контроллер выходит из кадра. |
 | [Forestry Community Edition](https://www.curseforge.com/minecraft/mc-mods/forestry-community-edition/files/10157833) | 3.0.0-alpha10 | Исправляет поворот блоков и двигателей в [WorldEdit](https://github.com/EngineHub/WorldEdit). |
 | [Gravitation Suite Refactored](https://www.curseforge.com/minecraft/mc-mods/gravitation-suite-refactored/files/9525840) | 1.0.5-1.21.1 | Адаптирует вызовы API и рецепты снаряжения к IC2 21.1.0. |

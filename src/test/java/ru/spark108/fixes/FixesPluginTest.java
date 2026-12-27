@@ -20,6 +20,17 @@ class FixesPluginTest {
     }
 
     @Test
+    void worldEditCuiFixOnlyTargetsSupportedWorldEditBuilds() {
+        String mixin = "worldedit.NeoForgePlayerMixin";
+        assertTrue(active(mixin, Map.of("worldedit", "7.3.8+6939-7d32b45"), false));
+        assertTrue(active(mixin, Map.of("worldedit", "7.3.8"), false));
+        assertFalse(active(mixin, Map.of(), false));
+        assertFalse(active(mixin, Map.of("spark108core", "1.5.0"), false));
+        assertFalse(active(mixin, Map.of("worldedit", "7.3.80"), false));
+        assertFalse(active(mixin, Map.of("worldedit", "7.3.9"), false));
+    }
+
+    @Test
     void selectOnlyMatchingVersions() {
         var tinkers = Map.of("tconstruct", "3.11.2");
         assertTrue(active("tconstruct.AttributeSlotsMixin", tinkers, false));
