@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "worldedit.NeoForgePlayerMixin",
+    "excompressum.AutoCompressorContainerMixin",
     "tconstruct.AttributeSlotsMixin",
     "tconstruct.ModifierMaxLevelMixin",
     "tconstruct.SlotInChargeMixin",

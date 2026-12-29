@@ -20,6 +20,16 @@ class FixesPluginTest {
     }
 
     @Test
+    void compressorFixRequiresExCompressumAndBalm() {
+        String mixin = "excompressum.AutoCompressorContainerMixin";
+        assertTrue(active(mixin, Map.of("excompressum", "21.1.16.0", "balm", "21.0.68"), false));
+        assertFalse(active(mixin, Map.of("balm", "21.0.68"), false));
+        assertFalse(active(mixin, Map.of("excompressum", "21.1.16.0"), false));
+        assertFalse(active(mixin, Map.of("excompressum", "21.1.17.0", "balm", "21.0.68"), false));
+        assertFalse(active(mixin, Map.of(), true));
+    }
+
+    @Test
     void worldEditCuiFixOnlyTargetsSupportedWorldEditBuilds() {
         String mixin = "worldedit.NeoForgePlayerMixin";
         assertTrue(active(mixin, Map.of("worldedit", "7.3.8+6939-7d32b45"), false));
