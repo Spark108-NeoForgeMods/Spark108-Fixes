@@ -20,6 +20,16 @@ class FixesPluginTest {
     }
 
     @Test
+    void watutIsOptionalAndIndependentOfTinkers() {
+        for (String mixin : new String[] {"watut.ScreenDataAccessor", "watut.PlayerStatusManagerClientMixin"}) {
+            assertTrue(active(mixin, Map.of("watut", "1.21.0-1.2.7"), false));
+            assertFalse(active(mixin, Map.of("tconstruct", "3.11.2"), false));
+            assertFalse(active(mixin, Map.of("watut", "1.21.0-1.2.8"), false));
+            assertFalse(active(mixin, Map.of(), true));
+        }
+    }
+
+    @Test
     void compressorFixRequiresExCompressumAndBalm() {
         String mixin = "excompressum.AutoCompressorContainerMixin";
         assertTrue(active(mixin, Map.of("excompressum", "21.1.16.0", "balm", "21.0.68"), false));

@@ -41,6 +41,7 @@ public final class FixesPlugin implements IMixinConfigPlugin {
                 yield version.equals("7.3.8") || version.startsWith("7.3.8+");
             }
             case "excompressum" -> "21.1.16.0".equals(mods.get("excompressum")) && mods.containsKey("balm");
+            case "watut" -> "1.21.0-1.2.7".equals(mods.get("watut"));
             case "forestry" -> "3.0.0-alpha10".equals(mods.get("forestry"));
             case "tconstruct", "client" -> "3.11.2".equals(mods.get("tconstruct"));
             case "ic2" -> bridge && "21.1.0".equals(mods.get("ic2"))

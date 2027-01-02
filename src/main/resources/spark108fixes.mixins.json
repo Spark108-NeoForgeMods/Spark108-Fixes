@@ -15,6 +15,8 @@
     "ic2.RecipeManagerMixin"
   ],
   "client": [
+    "watut.ScreenDataAccessor",
+    "watut.PlayerStatusManagerClientMixin",
     "client.TinkersGuiUtilMixin",
     "client.TinkersHeatingStructureAccessor",
     "client.TinkersHeatingStructureRendererMixin"
